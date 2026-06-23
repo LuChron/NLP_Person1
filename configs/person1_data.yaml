@@ -1,0 +1,54 @@
+# ──────────────────────────────────────────────────────
+# 1 号实验配置：训练数据组合与困难样本增强
+# ──────────────────────────────────────────────────────
+
+# 实验基本信息
+experiment:
+  id: "P1"
+  author: "person1"
+  description: "训练数据组合与困难样本增强对 GUI 定位的影响"
+
+# 数据路径
+data:
+  image_root: "/home/ma-user/work/gui-project/data/raw/images"
+  seeclick_jsonl: "/home/ma-user/work/gui-project/data/raw/seeclick/sft_train.jsonl"
+  screenspot_annotation_dir: "/home/ma-user/work/gui-project/data/raw/screenspot/annotations"
+  screenspot_image_root: "/home/ma-user/work/gui-project/data/raw/screenspot/images"
+  output_dir: "/home/ma-user/work/gui-project/data"
+
+# 数据版本
+versions:
+  D1-Base:
+    description: "基础 SeeClick GUI grounding 数据"
+    sources: ["seeclick"]
+    enabled: true
+  D1-Balanced:
+    description: "按平台/类型/大小重采样平衡"
+    balance_keys: ["platform", "target_type", "target_size"]
+    enabled: true
+  D1-Hard:
+    description: "混合数据 + 困难样本增强"
+    oversample_small_ratio: 2.0
+    paraphrase_prob: 0.3
+    enabled: true
+
+# 处理参数
+processing:
+  val_ratio: 0.05           # 验证集比例
+  seed: 42                   # 随机种子
+
+# 训练参数（供 3 号参考）
+training:
+  model: "Qwen/Qwen3-VL-4B-Instruct"
+  precision: "fp16"
+  finetuning: "lora"
+  attention_implementation: "sdpa"
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  gradient_checkpointing: true
+  lora_rank: 16
+  lora_alpha: 32
+  learning_rate: 2e-4
+  num_train_epochs: 3
+  logging_steps: 10
+  save_steps: 500

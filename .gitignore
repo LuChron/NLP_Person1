@@ -1,0 +1,51 @@
+# ============ 数据 (30G+, 需单独下载) ============
+data/raw/
+data/processed/
+data/manifests/
+# 注: data/splits/ 保留在版本控制中(分片定义, 队友需此复现)
+
+# ============ 训练/推理产出 ============
+outputs/
+online_outputs/
+experiments/
+wandb/
+lightning_logs/
+checkpoints/
+runs/
+
+# ============ 压缩包 (数据集打包文件, 非源码) ============
+*.tar.gz
+*.zip
+*.rar
+*.7z
+
+# ============ Python 缓存 ============
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.egg-info/
+
+# ============ 模型文件 (需单独下载) ============
+*.safetensors
+*.bin
+*.pth
+*.pt
+*.onnx
+.huggingface/
+.modelscope/
+
+# ============ 缓存 & 日志 ============
+.cache/
+.ipynb_checkpoints/
+*.log
+
+# ============ IDE/OS 杂项 ============
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
